@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNirmaan Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button id="langEn" class="lang-btn active" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button id="langHi" class="lang-btn" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
+    </div>
+
+    <!-- Client/Contractor Dashboard (extracted) -->
+    <div id="dashboard" class="dashboard">
+        <nav class="navbar">
+            <div class="nav-brand"><img src="logo.jpg" alt="TechNirmaan Logo" class="site-logo"> TechNirmaan</div>
+            <ul class="nav-menu" id="navMenu">
+                <!-- Navigation will be loaded dynamically based on user role -->
+            </ul>
+        </nav>
+
+        <div class="dashboard-container">
+            <!-- Dashboard content: copy-pasted from main.html -->
+            <section id="dashboard-home" class="section active">
+                <h2 id="welcomeHeading" data-lang-en="Welcome to Your Dashboard" data-lang-hi="आपके डैशबोर्ड में स्वागत">Welcome to Your Dashboard</h2>
+                <div id="msmeAlert" class="msme-badge hidden">
+                    <p data-lang-en="✅ MSME Verified - Access exclusive government contracts" data-lang-hi="✅ MSME सत्यापित - विशेष सरकारी अनुबंध प्राप्त करें">✅ MSME Verified - Access exclusive government contracts</p>
+                </div>
+                <div class="dashboard-stats" id="dashboardStats">
+                    <!-- Stats will be loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Contractors List with Filter -->
+            <section id="contractors-list" class="section hidden">
+                <h2 data-lang-en="Find Professionals" data-lang-hi="पेशेवर खोजें">Find Professionals</h2>
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <input type="text" id="searchInput" placeholder="Search by name or expertise..." data-placeholder-en="Search by name or expertise..." data-placeholder-hi="नाम या विशेषज्ञता से खोजें..." class="filter-input" onkeyup="applyFilters()">
+                        <select id="categoryFilter" class="filter-input" onchange="applyFilters()">
+                            <option value="" data-lang-en="All Categories" data-lang-hi="सभी श्रेणियां">All Categories</option>
+                            <option value="contractor" data-lang-en="Contractor" data-lang-hi="ठेकेदार">Contractor</option>
+                            <option value="civil-engineer" data-lang-en="Civil Engineer" data-lang-hi="सिविल इंजीनियर">Civil Engineer</option>
+                            <option value="architect" data-lang-en="Architect" data-lang-hi="आर्किटेक्ट">Architect</option>
+                            <option value="interior-designer" data-lang-en="Interior Designer" data-lang-hi="इंटीरियर डिजाइनर">Interior Designer</option>
+                            <option value="painter" data-lang-en="Painter" data-lang-hi="पेंटर">Painter</option>
+                            <option value="plumber" data-lang-en="Plumber" data-lang-hi="प्लंबर">Plumber</option>
+                            <option value="electrician" data-lang-en="Electrician" data-lang-hi="इलेक्ट्रीशियन">Electrician</option>
+                            <option value="material-supplier" data-lang-en="Material Supplier" data-lang-hi="सामग्री आपूर्तिकर्ता">Material Supplier</option>
+                        </select>
+                        <select id="ratingFilter" class="filter-input" onchange="applyFilters()">
+                            <option value="" data-lang-en="All Ratings" data-lang-hi="सभी रेटिंग">All Ratings</option>
+                            <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+                            <option value="4">⭐⭐⭐⭐ 4+ Stars</option>
+                            <option value="3">⭐⭐⭐ 3+ Stars</option>
+                        </select>
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="msmeFilterCheckbox" onchange="applyFilters()">
+                            <span data-lang-en="MSME Only" data-lang-hi="केवल MSME">MSME Only</span>
+                        </label>
+                    </div>
+                </div>
+                <div id="contractorsList" class="contractors-grid"></div>
+            </section>
+
+            <!-- My Projects Section (For Contractors) -->
+            <section id="my-projects" class="section hidden">
+                <h2 data-lang-en="📋 My Projects" data-lang-hi="📋 मेरे प्रोजेक्ट्स">📋 My Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-status status-active" data-lang-en="Active" data-lang-hi="सक्रिय">Active</div>
+                        <h3 data-lang-en="Residential Building - Sector 45" data-lang-hi="आवासीय भवन - सेक्टर 45">Residential Building - Sector 45</h3>
+                        <p><strong data-lang-en="Client:" data-lang-hi="ग्राहक:">Client:</strong> Ramesh Gupta</p>
+                        <p><strong data-lang-en="Budget:" data-lang-hi="बजट:">Budget:</strong> ₹25 Lakhs</p>
+                        <p><strong data-lang-en="Timeline:" data-lang-hi="समयसीमा:">Timeline:</strong> <span data-lang-en="3 months remaining" data-lang-hi="3 महीने बाकी">3 months remaining</span></p>
+                        <p><strong data-lang-en="Progress:" data-lang-hi="प्रगति:">Progress:</strong> <span data-lang-en="60% Complete" data-lang-hi="60% पूर्ण">60% Complete</span></p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+                        <button class="btn-primary" onclick="alert('Project details coming soon!')" data-lang-en="View Details" data-lang-hi="विवरण देखें">View Details</button>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-status status-active" data-lang-en="Active" data-lang-hi="सक्रिय">Active</div>
+                        <h3 data-lang-en="Office Renovation - Connaught Place" data-lang-hi="ऑफिस नवीकरण - कनॉट प्लेस">Office Renovation - Connaught Place</h3>
+                        <p><strong data-lang-en="Client:" data-lang-hi="ग्राहक:">Client:</strong> ABC Enterprises</p>
+                        <p><strong data-lang-en="Budget:" data-lang-hi="बजट:">Budget:</strong> ₹8 Lakhs</p>
+                        <p><strong data-lang-en="Timeline:" data-lang-hi="समयसीमा:">Timeline:</strong> <span data-lang-en="1 month remaining" data-lang-hi="1 महीना बाकी">1 month remaining</span></p>
+                        <p><strong data-lang-en="Progress:" data-lang-hi="प्रगति:">Progress:</strong> <span data-lang-en="80% Complete" data-lang-hi="80% पूर्ण">80% Complete</span></p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 80%"></div></div>
+                        <button class="btn-primary" onclick="alert('Project details coming soon!')" data-lang-en="View Details" data-lang-hi="विवरण देखें">View Details</button>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-status status-pending" data-lang-en="Pending Start" data-lang-hi="शुरू होने वाला">Pending Start</div>
+                        <h3 data-lang-en="Warehouse Construction - Gurgaon" data-lang-hi="गोदाम निर्माण - गुड़गांव">Warehouse Construction - Gurgaon</h3>
+                        <p><strong data-lang-en="Client:" data-lang-hi="ग्राहक:">Client:</strong> XYZ Logistics</p>
+                        <p><strong data-lang-en="Budget:" data-lang-hi="बजट:">Budget:</strong> ₹45 Lakhs</p>
+                        <p><strong data-lang-en="Timeline:" data-lang-hi="समयसीमा:">Timeline:</strong> <span data-lang-en="Starting Jan 2025" data-lang-hi="जनवरी 2025 से शुरू">Starting Jan 2025</span></p>
+                        <p><strong data-lang-en="Progress:" data-lang-hi="प्रगति:">Progress:</strong> <span data-lang-en="0% - Not Started" data-lang-hi="0% - शुरू नहीं हुआ">0% - Not Started</span></p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+                        <button class="btn-primary" onclick="alert('Project details coming soon!')" data-lang-en="View Details" data-lang-hi="विवरण देखें">View Details</button>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-status status-completed" data-lang-en="Completed" data-lang-hi="पूर्ण">Completed</div>
+                        <h3 data-lang-en="Villa Interior - Greater Noida" data-lang-hi="विला इंटीरियर - ग्रेटर नोएडा">Villa Interior - Greater Noida</h3>
+                        <p><strong data-lang-en="Client:" data-lang-hi="ग्राहक:">Client:</strong> Sharma Family</p>
+                        <p><strong data-lang-en="Budget:" data-lang-hi="बजट:">Budget:</strong> ₹12 Lakhs</p>
+                        <p><strong data-lang-en="Timeline:" data-lang-hi="समयसीमा:">Timeline:</strong> <span data-lang-en="Completed Nov 2024" data-lang-hi="नवंबर 2024 में पूर्ण">Completed Nov 2024</span></p>
+                        <p><strong data-lang-en="Progress:" data-lang-hi="प्रगति:">Progress:</strong> <span data-lang-en="100% Complete" data-lang-hi="100% पूर्ण">100% Complete</span></p>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 100%"></div></div>
+                        <button class="btn-secondary" onclick="alert('Project review coming soon!')" data-lang-en="View Review" data-lang-hi="समीक्षा देखें">View Review</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vendor: My Materials Section -->
+            <section id="my-materials" class="section hidden">
+                <h2 data-lang-en="📦 My Materials & Products" data-lang-hi="📦 मेरी सामग्री और उत्पाद">📦 My Materials & Products</h2>
+                <div class="section-header">
+                    <p data-lang-en="Manage your listed materials and pricing" data-lang-hi="अपनी सूचीबद्ध सामग्री और मूल्य प्रबंधित करें">Manage your listed materials and pricing</p>
+                    <button class="btn-primary" onclick="showAddMaterialModal()" data-lang-en="+ Add New Material" data-lang-hi="+ नई सामग्री जोड़ें">+ Add New Material</button>
+                </div>
+                <div id="vendorMaterialsList" class="materials-grid"></div>
+            </section>
+
+            <!-- Add Material Modal -->
+            <div id="addMaterialModal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 data-lang-en="➕ Add New Material" data-lang-hi="➕ नई सामग्री जोड़ें">➕ Add New Material</h3>
+                        <button class="modal-close" onclick="closeAddMaterialModal()">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label data-lang-en="Material Name *" data-lang-hi="सामग्री का नाम *">Material Name *</label>
+                            <input type="text" id="materialName" placeholder="e.g., UltraTech Cement PPC 50kg">
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Category *" data-lang-hi="श्रेणी *">Category *</label>
+                            <select id="materialCategory">
+                                <option value="" data-lang-en="Select Category" data-lang-hi="श्रेणी चुनें">Select Category</option>
+                                <option value="cement" data-lang-en="Cement" data-lang-hi="सीमेंट">Cement</option>
+                                <option value="steel" data-lang-en="Steel & TMT" data-lang-hi="स्टील और TMT">Steel & TMT</option>
+                                <option value="bricks" data-lang-en="Bricks & Blocks" data-lang-hi="ईंटें और ब्लॉक">Bricks & Blocks</option>
+                                <option value="sand" data-lang-en="Sand & Aggregates" data-lang-hi="रेत और गिट्टी">Sand & Aggregates</option>
+                                <option value="tiles" data-lang-en="Tiles & Flooring" data-lang-hi="टाइल्स और फ्लोरिंग">Tiles & Flooring</option>
+                                <option value="paint" data-lang-en="Paints" data-lang-hi="पेंट">Paints</option>
+                                <option value="plumbing" data-lang-en="Plumbing" data-lang-hi="प्लंबिंग">Plumbing</option>
+                                <option value="electrical" data-lang-en="Electrical" data-lang-hi="इलेक्ट्रिकल">Electrical</option>
+                                <option value="wood" data-lang-en="Wood & Plywood" data-lang-hi="लकड़ी और प्लाईवुड">Wood & Plywood</option>
+                                <option value="hardware" data-lang-en="Hardware" data-lang-hi="हार्डवेयर">Hardware</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label data-lang-en="Price (₹) *" data-lang-hi="कीमत (₹) *">Price (₹) *</label>
+                                <input type="number" id="materialPrice" placeholder="e.g., 380">
+                            </div>
+                            <div class="form-group">
+                                <label data-lang-en="Unit *" data-lang-hi="इकाई *">Unit *</label>
+                                <select id="materialUnit">
+                                    <option value="bag" data-lang-en="Per Bag" data-lang-hi="प्रति बैग">Per Bag</option>
+                                    <option value="kg" data-lang-en="Per Kg" data-lang-hi="प्रति किलो">Per Kg</option>
+                                    <option value="ton" data-lang-en="Per Ton" data-lang-hi="प्रति टन">Per Ton</option>
+                                    <option value="piece" data-lang-en="Per Piece" data-lang-hi="प्रति नग">Per Piece</option>
+                                    <option value="sqft" data-lang-en="Per Sq.ft" data-lang-hi="प्रति वर्ग फुट">Per Sq.ft</option>
+                                    <option value="cubic" data-lang-en="Per Cubic Meter" data-lang-hi="प्रति घन मीटर">Per Cubic Meter</option>
+                                    <option value="meter" data-lang-en="Per Meter" data-lang-hi="प्रति मीटर">Per Meter</option>
+                                    <option value="liter" data-lang-en="Per Liter" data-lang-hi="प्रति लीटर">Per Liter</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Stock Quantity *" data-lang-hi="स्टॉक मात्रा *">Stock Quantity *</label>
+                            <input type="number" id="materialStock" placeholder="e.g., 500">
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Brand" data-lang-hi="ब्रांड">Brand</label>
+                            <input type="text" id="materialBrand" placeholder="e.g., UltraTech, ACC, TATA">
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Description" data-lang-hi="विवरण">Description</label>
+                            <textarea id="materialDescription" placeholder="Describe the material quality, specifications..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label><input type="checkbox" id="materialDelivery" checked> <span data-lang-en="Free Delivery Available" data-lang-hi="मुफ्त डिलीवरी उपलब्ध">Free Delivery Available</span></label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-secondary" onclick="closeAddMaterialModal()" data-lang-en="Cancel" data-lang-hi="रद्द करें">Cancel</button>
+                        <button class="btn-primary" onclick="saveMaterial()" data-lang-en="Add Material" data-lang-hi="सामग्री जोड़ें">Add Material</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vendor: Orders Section -->
+            <section id="orders" class="section hidden">
+                <h2 data-lang-en="📋 Orders Management" data-lang-hi="📋 ऑर्डर प्रबंधन">📋 Orders Management</h2>
+                <div class="orders-tabs">
+                    <button class="tab-btn active" onclick="filterOrders('all')" data-lang-en="All Orders" data-lang-hi="सभी ऑर्डर">All Orders</button>
+                    <button class="tab-btn" onclick="filterOrders('pending')" data-lang-en="Pending" data-lang-hi="लंबित">Pending</button>
+                    <button class="tab-btn" onclick="filterOrders('confirmed')" data-lang-en="Confirmed" data-lang-hi="पुष्टि">Confirmed</button>
+                    <button class="tab-btn" onclick="filterOrders('rejected')" data-lang-en="Rejected" data-lang-hi="अस्वीकृत">Rejected</button>
+                    <button class="tab-btn" onclick="filterOrders('delivered')" data-lang-en="Delivered" data-lang-hi="डिलीवर हो गया">Delivered</button>
+                </div>
+                <div id="vendorOrdersList" class="orders-grid"></div>
+            </section>
+
+            <!-- Client: Shopping Section -->
+            <section id="shopping" class="section hidden">
+                <h2 data-lang-en="🛒 Shop Construction Materials" data-lang-hi="🛒 निर्माण सामग्री खरीदें">🛒 Shop Construction Materials</h2>
+                <p class="section-subtitle" data-lang-en="Compare prices from multiple vendors and get the best deals!" data-lang-hi="कई विक्रेताओं से कीमतों की तुलना करें और सबसे अच्छे सौदे पाएं!">Compare prices from multiple vendors and get the best deals!</p>
+                
+                <div class="shopping-filters">
+                    <div class="filter-group">
+                        <label data-lang-en="Category:" data-lang-hi="श्रेणी:">Category:</label>
+                        <select id="shoppingCategoryFilter" onchange="filterShopping()">
+                            <option value="all" data-lang-en="All Materials" data-lang-hi="सभी सामग्री">All Materials</option>
+                            <option value="cement" data-lang-en="Cement" data-lang-hi="सीमेंट">Cement</option>
+                            <option value="steel" data-lang-en="Steel & TMT" data-lang-hi="स्टील और TMT">Steel & TMT</option>
+                            <option value="bricks" data-lang-en="Bricks & Blocks" data-lang-hi="ईंटें और ब्लॉक">Bricks & Blocks</option>
+                            <option value="sand" data-lang-en="Sand & Aggregate" data-lang-hi="रेत और गिट्टी">Sand & Aggregate</option>
+                            <option value="tiles" data-lang-en="Tiles" data-lang-hi="टाइल्स">Tiles</option>
+                            <option value="paint" data-lang-en="Paints" data-lang-hi="पेंट">Paints</option>
+                            <option value="plumbing" data-lang-en="Plumbing" data-lang-hi="प्लंबिंग">Plumbing</option>
+                            <option value="electrical" data-lang-en="Electrical" data-lang-hi="इलेक्ट्रिकल">Electrical</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label data-lang-en="Sort By:" data-lang-hi="क्रमबद्ध करें:">Sort By:</label>
+                        <select id="shoppingSortFilter" onchange="filterShopping()">
+                            <option value="price-low" data-lang-en="Price: Low to High" data-lang-hi="कीमत: कम से अधिक">Price: Low to High</option>
+                            <option value="price-high" data-lang-en="Price: High to Low" data-lang-hi="कीमत: अधिक से कम">Price: High to Low</option>
+                            <option value="rating" data-lang-en="Vendor Rating" data-lang-hi="विक्रेता रेटिंग">Vendor Rating</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="shoppingList" class="shopping-grid"></div>
+            </section>
+
+            <!-- Government Contracts Section -->
+            <section id="government-contracts" class="section hidden">
+                <h2 data-lang-en="🏛 Government Contracting Opportunities" data-lang-hi="🏛 सरकारी ठेका अवसर">🏛 Government Contracting Opportunities</h2>
+                <div class="current-opportunities">
+                    <h3 data-lang-en="📋 Current Government Tender Opportunities" data-lang-hi="📋 वर्तमान सरकारी टेंडर अवसर">📋 Current Government Tender Opportunities</h3>
+                    <div id="governmentTenders" class="tenders-list"></div>
+                </div>
+            </section>
+
+            <!-- Cost Estimator -->
+            <section id="cost-estimator" class="section hidden">
+                <h2 data-lang-en="🤖 AI Cost Estimator" data-lang-hi="🤖 AI लागत अनुमानक">🤖 AI Cost Estimator</h2>
+                <div class="estimator-container">
+                    <div class="estimator-form">
+                        <div class="form-group">
+                            <label data-lang-en="Project Type" data-lang-hi="प्रोजेक्ट प्रकार">Project Type</label>
+                            <select id="projectType" required onchange="updateEstimatorOptions()">
+                                <option value="" data-lang-en="Select Type" data-lang-hi="प्रकार चुनें">Select Type</option>
+                                <option value="residential" data-lang-en="Residential Building" data-lang-hi="आवासीय भवन">Residential Building</option>
+                                <option value="commercial" data-lang-en="Commercial Building" data-lang-hi="वाणिज्यिक भवन">Commercial Building</option>
+                                <option value="industrial" data-lang-en="Industrial Structure" data-lang-hi="औद्योगिक संरचना">Industrial Structure</option>
+                                <option value="renovation" data-lang-en="Renovation/Repair" data-lang-hi="नवीकरण/मरम्मत">Renovation/Repair</option>
+                                <option value="infrastructure" data-lang-en="Infrastructure" data-lang-hi="बुनियादी ढांचा">Infrastructure</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Built-up Area (sq ft)" data-lang-hi="निर्मित क्षेत्र (वर्ग फुट)">Built-up Area (sq ft)</label>
+                            <input type="number" id="projectArea" required placeholder="1000">
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Location" data-lang-hi="स्थान">Location</label>
+                            <select id="location" required>
+                                <option value="" data-lang-en="Select Region" data-lang-hi="क्षेत्र चुनें">Select Region</option>
+                                <option value="metro" data-lang-en="Metro Cities (High cost)" data-lang-hi="मेट्रो शहर (उच्च लागत)">Metro Cities (High cost)</option>
+                                <option value="tier1" data-lang-en="Tier 1 Cities (Medium cost)" data-lang-hi="टियर 1 शहर (मध्यम लागत)">Tier 1 Cities (Medium cost)</option>
+                                <option value="tier2" data-lang-en="Tier 2 Cities (Lower cost)" data-lang-hi="टियर 2 शहर (कम लागत)">Tier 2 Cities (Lower cost)</option>
+                                <option value="rural" data-lang-en="Rural Areas (Lowest cost)" data-lang-hi="ग्रामीण क्षेत्र (सबसे कम लागत)">Rural Areas (Lowest cost)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Materials & Components" data-lang-hi="सामग्री और घटक">Materials & Components</label>
+                            <div class="checkbox-group">
+                                <label><input type="checkbox" value="concrete"> <span data-lang-en="Concrete & Cement" data-lang-hi="कंक्रीट और सीमेंट">Concrete & Cement</span></label>
+                                <label><input type="checkbox" value="steel"> <span data-lang-en="Steel & Reinforcement" data-lang-hi="स्टील और सरिया">Steel & Reinforcement</span></label>
+                                <label><input type="checkbox" value="brick"> <span data-lang-en="Bricks & Blocks" data-lang-hi="ईंटें और ब्लॉक">Bricks & Blocks</span></label>
+                                <label><input type="checkbox" value="wood"> <span data-lang-en="Wood & Timber" data-lang-hi="लकड़ी और इमारती">Wood & Timber</span></label>
+                                <label><input type="checkbox" value="electrical"> <span data-lang-en="Electrical Systems" data-lang-hi="विद्युत प्रणाली">Electrical Systems</span></label>
+                                <label><input type="checkbox" value="plumbing"> <span data-lang-en="Plumbing Systems" data-lang-hi="प्लंबिंग प्रणाली">Plumbing Systems</span></label>
+                                <label><input type="checkbox" value="hvac"> <span data-lang-en="HVAC & Air Conditioning" data-lang-hi="HVAC और एयर कंडीशनिंग">HVAC & Air Conditioning</span></label>
+                                <label><input type="checkbox" value="finishing"> <span data-lang-en="Finishing & Painting" data-lang-hi="फिनिशिंग और पेंटिंग">Finishing & Painting</span></label>
+                            </div>
+                        </div>
+                        <button onclick="estimateCost()" class="btn-primary" data-lang-en="Calculate AI Estimate" data-lang-hi="AI अनुमान कैलकुलेट करें">Calculate AI Estimate</button>
+                    </div>
+                    <div id="estimationResult" class="estimation-result hidden">
+                        <h3 data-lang-en="📊 AI Generated Estimate" data-lang-hi="📊 AI जनित अनुमान">📊 AI Generated Estimate</h3>
+                        <div class="cost-display">
+                            <p id="totalCost" class="cost-amount">$0</p>
+                            <div id="costBreakdown" class="cost-breakdown"></div>
+                            <div id="costDetails" class="cost-details"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Screen -->
+            <section id="chat" class="section hidden">
+                <h2 data-lang-en="💬 Messages" data-lang-hi="💬 संदेश">💬 Messages</h2>
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <input type="text" placeholder="Search conversations..." data-placeholder-en="Search conversations..." data-placeholder-hi="वार्तालाप खोजें..." class="chat-search" id="chatSearch">
+                        <div id="conversationsList" class="conversations-list"></div>
+                    </div>
+                    <div class="chat-main">
+                        <div id="chatHeader" class="chat-header" style="display:none;"><h3 id="chatHeaderName"></h3></div>
+                        <div id="chatWindow" class="chat-window"><p class="no-chat" data-lang-en="Select a conversation to start messaging" data-lang-hi="संदेश भेजने के लिए वार्तालाप चुनें">Select a conversation to start messaging</p></div>
+                        <div class="chat-input-area">
+                            <input type="text" id="messageInput" placeholder="Type a message..." data-placeholder-en="Type a message..." data-placeholder-hi="संदेश लिखें..." class="chat-input">
+                            <button onclick="sendMessage()" class="btn-primary" data-lang-en="Send" data-lang-hi="भेजें">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="section hidden">
+                <h2 data-lang-en="👤 Your Professional Profile" data-lang-hi="👤 आपकी प्रोफेशनल प्रोफाइल">👤 Your Professional Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img id="profileImage" src="https://via.placeholder.com/150" alt="Profile">
+                            <input type="file" id="avatarUpload" accept="image/*" onchange="uploadAvatar(event)">
+                            <button onclick="document.getElementById('avatarUpload').click()" class="btn-secondary" data-lang-en="Change Photo" data-lang-hi="फोटो बदलें">Change Photo</button>
+                        </div>
+                        <div class="profile-info">
+                            <h3 id="profileName">John Doe</h3>
+                            <p id="profileCategory">Contractor</p>
+                            <div id="profileMSME" class="profile-msme hidden"><span class="msme-badge-inline" data-lang-en="✅ MSME Registered" data-lang-hi="✅ MSME पंजीकृत">✅ MSME Registered</span></div>
+                            <div class="profile-rating"><span id="profileRating">★★★★★</span><p id="reviewCount">(25 reviews)</p></div>
+                        </div>
+                    </div>
+
+                    <div class="profile-forms">
+                        <div class="form-section">
+                            <h4 data-lang-en="📋 Basic Information" data-lang-hi="📋 मूल जानकारी">📋 Basic Information</h4>
+                            <div class="form-group"><label data-lang-en="Full Name" data-lang-hi="पूरा नाम">Full Name</label><input type="text" id="editName" placeholder="Full Name"></div>
+                            <div class="form-group"><label data-lang-en="Email" data-lang-hi="ईमेल">Email</label><input type="email" id="editEmail" placeholder="Email"></div>
+                            <div class="form-group"><label data-lang-en="Phone" data-lang-hi="फोन">Phone</label><input type="tel" id="editPhone" placeholder="Phone"></div>
+                            <div class="form-group"><label data-lang-en="Location" data-lang-hi="स्थान">Location</label><input type="text" id="editLocation" placeholder="City, State"></div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 data-lang-en="💼 Professional Details" data-lang-hi="💼 पेशेवर विवरण">💼 Professional Details</h4>
+                            <div class="form-group"><label data-lang-en="Bio/Description" data-lang-hi="परिचय/विवरण">Bio/Description</label><textarea id="editBio" placeholder="Tell about your experience and expertise..."></textarea></div>
+                            <div class="form-group"><label data-lang-en="Years of Experience" data-lang-hi="अनुभव के वर्ष">Years of Experience</label><input type="number" id="editExperience" min="0" placeholder="10"></div>
+                            <div class="form-group"><label data-lang-en="Specializations (comma separated)" data-lang-hi="विशेषज्ञताएं (अल्पविराम से अलग)">Specializations (comma separated)</label><input type="text" id="editSpecialties" placeholder="e.g., Residential, Commercial, Renovation"></div>
+                        </div>
+
+                        <div class="form-section">
+                            <h4 data-lang-en="🖼 Portfolio" data-lang-hi="🖼 पोर्टफोलियो">🖼 Portfolio</h4>
+                            <div class="form-group"><label data-lang-en="Upload Portfolio Images" data-lang-hi="पोर्टफोलियो इमेज अपलोड करें">Upload Portfolio Images</label><input type="file" id="portfolioUpload" multiple accept="image/*"></div>
+                            <div id="portfolioGrid" class="portfolio-grid"></div>
+                        </div>
+
+                        <div id="profileMSMESection" class="form-section hidden">
+                            <h4 data-lang-en="🏆 MSME Information" data-lang-hi="🏆 MSME जानकारी">🏆 MSME Information</h4>
+                            <div class="form-group"><label data-lang-en="MSME Registration Number" data-lang-hi="MSME पंजीकरण संख्या">MSME Registration Number</label><input type="text" id="editMSMENumber" placeholder="UDYAM-XXXXXX" disabled></div>
+                            <div class="form-group"><label data-lang-en="Verification Status" data-lang-hi="सत्यापन स्थिति">Verification Status</label><p id="msmeVerificationStatus" style="color: #10b981; font-weight: 600;" data-lang-en="✅ Verified" data-lang-hi="✅ सत्यापित">✅ Verified</p></div>
+                        </div>
+
+                        <button onclick="saveProfile()" class="btn-primary" data-lang-en="💾 Save Profile" data-lang-hi="💾 प्रोफाइल सेव करें">💾 Save Profile</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+    <script>
+        (function(){
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const isDemo = params.get('demo') === 'true';
+
+                if (isDemo) {
+                    // Demo user (no localStorage required)
+                    currentUser = {
+                        id: 'demo',
+                        name: 'Demo User',
+                        email: 'demo@technirmaan.com',
+                        category: 'client',
+                        verified: true,
+                        msme: true
+                    };
+                } else {
+                    const raw = localStorage.getItem('currentUser');
+                    if (!raw) {
+                        window.location.href = 'main.html';
+                        return;
+                    }
+                    currentUser = JSON.parse(raw);
+                }
+            } catch (e) {
+                window.location.href = 'main.html';
+                return;
+            }
+
+            if (typeof loadDashboard === 'function') {
+                loadDashboard();
+            }
+        })();
+    </script>
+</body>
+</html>

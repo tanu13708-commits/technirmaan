@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNirmaan Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="adminDashboard" class="admin-dashboard">
+        <nav class="navbar">
+            <div class="nav-brand"><img src="logo.jpg" alt="TechNirmaan Logo" class="site-logo"> TechNirmaan Admin</div>
+            <ul class="nav-menu">
+                <li><a onclick="showAdminSection('admin-overview')" class="nav-link active">Overview</a></li>
+                <li><a onclick="showAdminSection('admin-users')" class="nav-link">User Management</a></li>
+                <li><a onclick="showAdminSection('admin-verification')" class="nav-link">Verification Queue</a></li>
+                <li><a onclick="showAdminSection('admin-msme')" class="nav-link">MSME Management</a></li>
+                <li><a onclick="showAdminSection('admin-matches')" class="nav-link">AI Matches</a></li>
+                <li><a onclick="showAdminSection('admin-analytics')" class="nav-link">Analytics</a></li>
+                <li><a onclick="logout()" class="nav-link">Logout</a></li>
+            </ul>
+        </nav>
+
+        <div class="admin-container">
+            <!-- Admin Overview -->
+            <section id="admin-overview" class="admin-section active">
+                <h2>Dashboard Overview</h2>
+                <div class="admin-stats">
+                    <div class="admin-stat">
+                        <p>Total Users</p>
+                        <h3 id="totalUsers">0</h3>
+                    </div>
+                    <div class="admin-stat">
+                        <p>MSME Registered</p>
+                        <h3 id="msmeCount">0</h3>
+                    </div>
+                    <div class="admin-stat">
+                        <p>Pending Verification</p>
+                        <h3 id="pendingVerifications">0</h3>
+                    </div>
+                    <div class="admin-stat">
+                        <p>Active Leads</p>
+                        <h3 id="activeLeadsCount">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Management -->
+            <section id="admin-users" class="admin-section hidden">
+                <h2>User Management</h2>
+                <div class="admin-filters">
+                    <input type="text" placeholder="Search users..." id="adminSearchUsers" class="admin-input">
+                    <select id="adminUserTypeFilter" class="admin-input">
+                        <option value="">All User Types</option>
+                        <option value="client">Client</option>
+                        <option value="contractor">Contractor</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="admin-table">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Category</th>
+                                <th>MSME Status</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTable">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Verification Queue -->
+            <section id="admin-verification" class="admin-section hidden">
+                <h2>Profile Verification Queue</h2>
+                <div id="verificationQueue" class="verification-queue">
+                    <!-- Pending verification profiles will appear here -->
+                </div>
+            </section>
+
+            <!-- MSME Management -->
+            <section id="admin-msme" class="admin-section hidden">
+                <h2>MSME Registration Management</h2>
+                <div class="msme-management">
+                    <div class="msme-stats">
+                        <div class="msme-stat">
+                            <p>Total MSME</p>
+                            <h3 id="totalMSMECount">0</h3>
+                        </div>
+                        <div class="msme-stat">
+                            <p>Verified</p>
+                            <h3 id="verifiedMSMECount">0</h3>
+                        </div>
+                        <div class="msme-stat">
+                            <p>Pending</p>
+                            <h3 id="pendingMSMECount">0</h3>
+                        </div>
+                        <div class="msme-stat">
+                            <p>Rejected</p>
+                            <h3 id="rejectedMSMECount">0</h3>
+                        </div>
+                    </div>
+                    <div id="msmeListAdmin" class="msme-list-admin">
+                        <!-- MSME records will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Matches -->
+            <section id="admin-matches" class="admin-section hidden">
+                <h2>AI-Generated Matches Monitoring</h2>
+                <div id="aiMatchesMonitor" class="ai-matches-monitor">
+                    <!-- AI matches will appear here -->
+                </div>
+            </section>
+
+            <!-- Analytics -->
+            <section id="admin-analytics" class="admin-section hidden">
+                <h2>Platform Analytics</h2>
+                <div class="analytics-section">
+                    <div class="analytics-card">
+                        <h3>User Growth</h3>
+                        <canvas id="userGrowthChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Category Distribution</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Platform Statistics</h3>
+                        <ul>
+                            <li>Average Profile Completion: <strong id="avgCompletion">0%</strong></li>
+                            <li>Total Conversations: <strong id="totalConversations">0</strong></li>
+                            <li>Cost Estimations Used: <strong id="totalEstimations">0</strong></li>
+                            <li>Average User Rating: <strong id="avgRating">0</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        (function(){
+            // Require adminAuth flag to view this page
+            try {
+                if (localStorage.getItem('adminAuth') !== 'true') {
+                    window.location.href = 'main.html';
+                    return;
+                }
+            } catch (e) {
+                window.location.href = 'main.html';
+                return;
+            }
+
+            if (typeof loadAdminDashboard === 'function') {
+                loadAdminDashboard();
+            }
+        })();
+    </script>
+</body>
+</html>

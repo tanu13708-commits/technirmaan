@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNirmaan — Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand"><img src="logo.jpg" alt="TechNirmaan Logo" class="site-logo"> TechNirmaan</div>
+        <ul class="nav-menu">
+            <li><a href="main.html" class="nav-link">Home</a></li>
+            <li><a href="dashboard.html?demo=true" class="nav-link">Open Demo Dashboard</a></li>
+            <li><a href="main.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-container" style="padding-top:2.5rem;">
+        <section class="section" style="background: transparent;">
+            <h2>Our Vision</h2>
+            <p>TechNirmaan connects project owners, contractors and suppliers to make construction projects faster, transparent and compliant. We focus on MSME empowerment, government tender access, and AI-driven matching to reduce procurement friction.</p>
+
+            <h2>Insights</h2>
+            <ul>
+                <li><strong>Verified MSMEs:</strong> Simplifying compliance increases tender win-rate for small businesses.</li>
+                <li><strong>AI Matches:</strong> Intelligent vendor matching reduces search time and cost overruns.</li>
+                <li><strong>Government Access:</strong> Centralized tender discovery opens opportunities for qualified MSMEs.</li>
+            </ul>
+
+            <h2>About This Demo</h2>
+            <p>This demo showcases core flows: onboarding, profile verification, contractor discovery, government tenders, messaging, and a quick AI cost estimator. Use "Open Demo Dashboard" to explore the platform as a demo user without signing up.</p>
+
+            <div style="display:flex;gap:1rem;margin-top:1.25rem;">
+                <a href="dashboard.html?demo=true" class="btn-primary">Open Demo Dashboard</a>
+                <a href="main.html" class="btn-secondary ghost">Back To Home</a>
+            </div>
+
+            <h2 style="margin-top:2rem;">Professional Background</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem">
+                <div style="background:white;padding:1rem;border-radius:8px;box-shadow:var(--shadow);">
+                    <h4>Construction Site Insights</h4>
+                    <p>Real-world data helps inform accurate cost estimations and vendor selection.</p>
+                </div>
+                <div style="background:white;padding:1rem;border-radius:8px;box-shadow:var(--shadow);">
+                    <h4>MSME Support</h4>
+                    <p>Registration guidance and verification workflows streamline access to government contracts.</p>
+                </div>
+                <div style="background:white;padding:1rem;border-radius:8px;box-shadow:var(--shadow);">
+                    <h4>Secure Communications</h4>
+                    <p>Integrated messaging and audit-ready records keep project discussions centralized and trackable.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

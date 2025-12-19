@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNirmaan - Construction & Real Estate Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <button id="langEn" class="lang-btn active" onclick="setLanguage('en')">🇬🇧 English</button>
+        <button id="langHi" class="lang-btn" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen active">
+        <div class="splash-content">
+            <div class="hero-left">
+                <div class="splash-logo">
+                    <span class="logo-badge" data-lang-en="🏗️ TRUSTED PLATFORM" data-lang-hi="🏗️ विश्वसनीय प्लेटफॉर्म">🏗️ TRUSTED PLATFORM</span>
+                    <h1><img src="logo.jpg" alt="TechNirmaan Logo" class="site-logo"> TechNirmaan</h1>
+                    <p class="splash-sub" data-lang-en="Building India's future — one reliable connection at a time." data-lang-hi="भारत का भविष्य बना रहे हैं — एक विश्वसनीय कनेक्शन के साथ।">Building India's future — one reliable connection at a time.</p>
+                    <p class="splash-tagline">
+                        <span class="tagline-item" data-lang-en="🏛️ Government Contracting" data-lang-hi="🏛️ सरकारी ठेका">🏛️ Government Contracting</span>
+                        <span class="tagline-item" data-lang-en="🏆 MSME Support" data-lang-hi="🏆 MSME सहायता">🏆 MSME Support</span>
+                        <span class="tagline-item" data-lang-en="🤖 AI-Powered" data-lang-hi="🤖 AI संचालित">🤖 AI-Powered</span>
+                    </p>
+                </div>
+
+                <ul class="hero-features">
+                    <li><span class="feature-icon">✓</span> <span data-lang-en="Discover verified contractors & suppliers across India" data-lang-hi="पूरे भारत में सत्यापित ठेकेदारों और आपूर्तिकर्ताओं को खोजें">Discover verified contractors & suppliers across India</span></li>
+                    <li><span class="feature-icon">✓</span> <span data-lang-en="Bid on government tenders and MSME opportunities" data-lang-hi="सरकारी टेंडर और MSME अवसरों पर बोली लगाएं">Bid on government tenders and MSME opportunities</span></li>
+                    <li><span class="feature-icon">✓</span> <span data-lang-en="AI-assisted cost estimates & smart project matching" data-lang-hi="AI सहायित लागत अनुमान और स्मार्ट प्रोजेक्ट मैचिंग">AI-assisted cost estimates & smart project matching</span></li>
+                    <li><span class="feature-icon">✓</span> <span data-lang-en="Secure payments & compliance tracking" data-lang-hi="सुरक्षित भुगतान और अनुपालन ट्रैकिंग">Secure payments & compliance tracking</span></li>
+                </ul>
+
+                <div class="hero-ctas">
+                    <button onclick="goToAuth()" class="splash-btn" data-lang-en="🚀 Get Started Free" data-lang-hi="🚀 मुफ्त शुरू करें">🚀 Get Started Free</button>
+                    <a href="demo.html" class="btn-secondary ghost" data-lang-en="📺 Explore Demo" data-lang-hi="📺 डेमो देखें">📺 Explore Demo</a>
+                </div>
+
+                <div class="trust-stats">
+                    <div class="trust-stat">
+                        <span class="stat-num">10K+</span>
+                        <span class="stat-text" data-lang-en="Contractors" data-lang-hi="ठेकेदार">Contractors</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="stat-num">₹500Cr+</span>
+                        <span class="stat-text" data-lang-en="Projects" data-lang-hi="प्रोजेक्ट्स">Projects</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="stat-num">28</span>
+                        <span class="stat-text" data-lang-en="States" data-lang-hi="राज्य">States</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-panel">
+                    <div class="panel-icon">🤝</div>
+                    <h3 data-lang-en="Reliable, Verified Partners" data-lang-hi="विश्वसनीय, सत्यापित भागीदार">Reliable, Verified Partners</h3>
+                    <p data-lang-en="Connect with contractors, suppliers and MSMEs that meet compliance and quality standards." data-lang-hi="ऐसे ठेकेदारों, आपूर्तिकर्ताओं और MSMEs से जुड़ें जो अनुपालन और गुणवत्ता मानकों को पूरा करते हैं।">Connect with contractors, suppliers and MSMEs that meet compliance and quality standards.</p>
+                    <div class="panel-features">
+                        <div class="panel-feature"><span>🔒</span> <span data-lang-en="Verified Credentials" data-lang-hi="सत्यापित प्रमाण">Verified Credentials</span></div>
+                        <div class="panel-feature"><span>⭐</span> <span data-lang-en="Quality Rated" data-lang-hi="गुणवत्ता रेटेड">Quality Rated</span></div>
+                        <div class="panel-feature"><span>📜</span> <span data-lang-en="Compliance Checked" data-lang-hi="अनुपालन जांचा">Compliance Checked</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Container -->
+    <div id="authContainer" class="auth-container hidden">
+        <!-- Login Form -->
+        <div id="loginForm" class="auth-form active">
+            <div class="form-header">
+                <h2 data-lang-en="Login to TechNirmaan" data-lang-hi="TechNirmaan में लॉगिन करें">Login to TechNirmaan</h2>
+                <p data-lang-en="Access your professional network" data-lang-hi="अपने प्रोफेशनल नेटवर्क तक पहुंचें">Access your professional network</p>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label data-lang-en="Email" data-lang-hi="ईमेल">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label data-lang-en="Password" data-lang-hi="पासवर्ड">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label data-lang-en="User Type" data-lang-hi="उपयोगकर्ता प्रकार">User Type</label>
+                    <select id="userType" required>
+                        <option value="client" data-lang-en="Client / Project Owner" data-lang-hi="ग्राहक / प्रोजेक्ट मालिक">Client / Project Owner</option>
+                        <option value="contractor" data-lang-en="Contractor" data-lang-hi="ठेकेदार">Contractor</option>
+                        <option value="vendor" data-lang-en="Material Supplier / Vendor" data-lang-hi="सामग्री आपूर्तिकर्ता / विक्रेता">Material Supplier / Vendor</option>
+                        <option value="admin" data-lang-en="Admin" data-lang-hi="एडमिन">Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary" data-lang-en="Login" data-lang-hi="लॉगिन करें">Login</button>
+            </form>
+            <p class="form-toggle"><span data-lang-en="Don't have an account?" data-lang-hi="खाता नहीं है?">Don't have an account?</span> <a onclick="switchToSignup()" data-lang-en="Sign Up" data-lang-hi="साइन अप करें">Sign Up</a></p>
+        </div>
+
+        <!-- Signup Form -->
+        <div id="signupForm" class="auth-form hidden">
+            <div class="form-header">
+                <h2 data-lang-en="Join TechNirmaan" data-lang-hi="TechNirmaan से जुड़ें">Join TechNirmaan</h2>
+                <p data-lang-en="Create your professional profile" data-lang-hi="अपनी प्रोफेशनल प्रोफाइल बनाएं">Create your professional profile</p>
+            </div>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label data-lang-en="Full Name" data-lang-hi="पूरा नाम">Full Name</label>
+                    <input type="text" id="signupName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label data-lang-en="Email" data-lang-hi="ईमेल">Email</label>
+                    <input type="email" id="signupEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label data-lang-en="Professional Category" data-lang-hi="व्यावसायिक श्रेणी">Professional Category</label>
+                    <select id="userCategory" required onchange="updateMSMEOption()">
+                        <option value="" data-lang-en="Select Category" data-lang-hi="श्रेणी चुनें">Select Category</option>
+                        <option value="client" data-lang-en="Client / Project Owner" data-lang-hi="ग्राहक / प्रोजेक्ट मालिक">Client / Project Owner</option>
+                        <option value="contractor" data-lang-en="General Contractor" data-lang-hi="जनरल ठेकेदार">General Contractor</option>
+                        <option value="material-supplier" data-lang-en="Material Supplier" data-lang-hi="सामग्री आपूर्तिकर्ता">Material Supplier</option>
+                        <option value="labour" data-lang-en="Labour" data-lang-hi="मजदूर">Labour</option>
+                        <option value="civil-engineer" data-lang-en="Civil Engineer" data-lang-hi="सिविल इंजीनियर">Civil Engineer</option>
+                        <option value="architect" data-lang-en="Architect" data-lang-hi="आर्किटेक्ट">Architect</option>
+                        <option value="interior-designer" data-lang-en="Interior Designer" data-lang-hi="इंटीरियर डिजाइनर">Interior Designer</option>
+                        <option value="painter" data-lang-en="Painter" data-lang-hi="पेंटर">Painter</option>
+                        <option value="plumber" data-lang-en="Plumber" data-lang-hi="प्लंबर">Plumber</option>
+                        <option value="electrician" data-lang-en="Electrician" data-lang-hi="इलेक्ट्रीशियन">Electrician</option>
+                        <option value="real-estate-agent" data-lang-en="Real Estate Agent" data-lang-hi="रियल एस्टेट एजेंट">Real Estate Agent</option>
+                        <option value="real-estate-developer" data-lang-en="Real Estate Developer" data-lang-hi="रियल एस्टेट डेवलपर">Real Estate Developer</option>
+                    </select>
+                </div>
+
+                <div id="msmeSection" class="msme-section hidden">
+                    <div class="msme-header">
+                        <h4 data-lang-en="🏆 MSME Registration (Optional but Recommended)" data-lang-hi="🏆 MSME पंजीकरण (वैकल्पिक लेकिन अनुशंसित)">🏆 MSME Registration (Optional but Recommended)</h4>
+                        <p data-lang-en="Gain access to exclusive government contracts and benefits" data-lang-hi="विशेष सरकारी अनुबंध और लाभ प्राप्त करें">Gain access to exclusive government contracts and benefits</p>
+                    </div>
+                    <div class="form-group">
+                        <label><input type="checkbox" id="isMSME" onchange="toggleMSMEFields()"> <span data-lang-en="I am registered as MSME" data-lang-hi="मैं MSME के रूप में पंजीकृत हूं">I am registered as MSME</span></label>
+                    </div>
+                    <div id="msmeFields" class="msme-fields hidden">
+                        <div class="form-group">
+                            <label data-lang-en="MSME Registration Number (Udyam)" data-lang-hi="MSME पंजीकरण संख्या (उद्यम)">MSME Registration Number (Udyam)</label>
+                            <input type="text" id="msmeNumber" placeholder="UDYAM-XXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Business Category" data-lang-hi="व्यवसाय श्रेणी">Business Category</label>
+                            <select id="msmeCategory">
+                                <option value="" data-lang-en="Select Business Type" data-lang-hi="व्यवसाय प्रकार चुनें">Select Business Type</option>
+                                <option value="manufacturing" data-lang-en="Manufacturing" data-lang-hi="विनिर्माण">Manufacturing</option>
+                                <option value="service" data-lang-en="Service" data-lang-hi="सेवा">Service</option>
+                                <option value="trade" data-lang-en="Trade" data-lang-hi="व्यापार">Trade</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-lang-en="Upload MSME Certificate" data-lang-hi="MSME प्रमाणपत्र अपलोड करें">Upload MSME Certificate</label>
+                            <input type="file" id="msmeCertificate" accept=".pdf,.jpg,.png">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label data-lang-en="Password" data-lang-hi="पासवर्ड">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label data-lang-en="Confirm Password" data-lang-hi="पासवर्ड की पुष्टि करें">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary" data-lang-en="Sign Up" data-lang-hi="साइन अप करें">Sign Up</button>
+            </form>
+            <p class="form-toggle"><span data-lang-en="Already have an account?" data-lang-hi="पहले से खाता है?">Already have an account?</span> <a onclick="switchToLogin()" data-lang-en="Login" data-lang-hi="लॉगिन करें">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Dashboard and Admin moved to separate pages (dashboard.html / admin.html) -->
+
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
